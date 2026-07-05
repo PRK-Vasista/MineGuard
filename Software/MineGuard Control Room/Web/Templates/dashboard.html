@@ -1,0 +1,110 @@
+<!--
+  Copyright (c) 2026 Rohith Kumar Vasista. All rights reserved.
+  MineGuard — Real-Time Health and Environment Monitoring System for Coal Miners.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MineGuard — Control Room</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">MineGuard Software Suite</p>
+      <h1>Control Room Dashboard</h1>
+      <p class="subtitle">Proprietary MSI scoring, fleet intelligence &amp; predictive pre-alerts</p>
+    </div>
+    <div class="status-panel" id="system-status">
+      <span class="badge" id="mqtt-badge">MQTT …</span>
+      <span class="badge" id="serial-badge">Serial …</span>
+      <span class="badge ok" id="clock-badge">--:--:--</span>
+    </div>
+  </header>
+
+  <div id="alert-banner" class="alert-banner hidden">
+    <strong>Active alert</strong>
+    <span id="alert-banner-text"></span>
+  </div>
+
+  <section class="fleet-bar" id="fleet-bar">
+    <div class="fleet-msi">
+      <span class="label">Fleet MSI</span>
+      <strong id="fleet-msi">—</strong>
+      <span class="fleet-sub" id="fleet-tier-summary">No vests online</span>
+    </div>
+    <div class="tier-legend" id="tier-legend">
+      <span class="tier-chip safe">SAFE <b id="tier-safe">0</b></span>
+      <span class="tier-chip watch">WATCH <b id="tier-watch">0</b></span>
+      <span class="tier-chip warning">WARNING <b id="tier-warning">0</b></span>
+      <span class="tier-chip critical">CRITICAL <b id="tier-critical">0</b></span>
+      <span class="tier-chip emergency">EMERGENCY <b id="tier-emergency">0</b></span>
+    </div>
+    <div class="fleet-meta">
+      <span>Pre-alerts: <strong id="fleet-pre-alerts">0</strong></span>
+      <span>Highest risk: <strong id="fleet-worst">—</strong></span>
+    </div>
+  </section>
+
+  <section class="intel-grid">
+    <article class="panel">
+      <div class="panel-head"><h2>Evacuation priority</h2></div>
+      <ol id="evac-list" class="evac-list">
+        <li class="empty">No vests ranked yet.</li>
+      </ol>
+    </article>
+    <article class="panel">
+      <div class="panel-head">
+        <h2>Zone events</h2>
+        <button type="button" class="btn-secondary" id="shift-report-btn">Shift report</button>
+      </div>
+      <ul id="zone-list" class="alert-list">
+        <li class="empty">No zone events detected.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="stats-grid" id="stats-grid">
+    <article class="stat-card"><span class="label">Total readings</span><strong id="stat-readings">—</strong></article>
+    <article class="stat-card"><span class="label">Active vests</span><strong id="stat-devices">—</strong></article>
+    <article class="stat-card"><span class="label">Total alerts</span><strong id="stat-alerts">—</strong></article>
+    <article class="stat-card"><span class="label">Last update</span><strong id="stat-last">—</strong></article>
+  </section>
+
+  <main class="layout layout-3">
+    <section class="panel panel-wide">
+      <div class="panel-head">
+        <h2>Live vests</h2>
+        <button type="button" class="btn-secondary" id="refresh-btn">Refresh</button>
+      </div>
+      <div id="vest-grid" class="vest-grid">
+        <p class="empty">Waiting for telemetry…</p>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-head"><h2>MineGuard incidents</h2></div>
+      <ul id="incident-list" class="alert-list">
+        <li class="empty">No incidents logged yet.</li>
+      </ul>
+    </aside>
+
+    <aside class="panel">
+      <div class="panel-head"><h2>Sensor alerts</h2></div>
+      <ul id="alert-list" class="alert-list">
+        <li class="empty">No alerts recorded yet.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>MineGuard MSI · MineGuard Pulse pre-alerts · Fleet intelligence</span>
+    <span>Poll interval: 2s</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

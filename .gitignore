@@ -1,0 +1,18 @@
+.env
+**/secrets.h
+Data/Runtime/
+Docs/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Large MSHA research datasets (local only — exceed GitHub 100 MB file limit)
+Data/Research/Mine Accidents/Accidents.txt
+Data/Research/Coal Dust Samples/CoalDustSamples.txt
